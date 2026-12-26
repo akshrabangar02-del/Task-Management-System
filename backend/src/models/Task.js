@@ -1,0 +1,13 @@
+const mongoose = require("mongoose");
+
+const taskSchema = new mongoose.Schema({
+  title: { type: String, required: [true, "Title is required"], trim: true },
+  description: { type: String, default: "", trim: true },
+  status: {
+    type: String,
+    enum: ["Pending", "In Progress", "Done"],
+    default: "Pending"
+  }
+}, { timestamps: { createdAt: true, updatedAt: true } });
+
+module.exports = mongoose.model("Task", taskSchema);
